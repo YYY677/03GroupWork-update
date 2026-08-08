@@ -337,6 +337,15 @@
     }
 
     // --- 主流程 ---
+    let mapReadyForParent = false;
+    map.once('load', () => {
+      mapReadyForParent = true;
+      if (window.parent !== window) window.parent.postMessage({ type: 'map:ready' }, window.location.origin);
+    });
+    map.on('error', () => {
+      if (!mapReadyForParent && window.parent !== window) window.parent.postMessage({ type: 'map:error' }, window.location.origin);
+    });
+
     map.on('load',()=>{
       fetch('data/Crime_data_2011_2024_merged2.geojson')
         .then(r=>r.json()).then(data=>{

@@ -666,6 +666,15 @@
     }
 
     // 确保地图首次加载完成后添加数据层
+    let mapReadyForParent = false;
+    map.once('load', () => {
+      mapReadyForParent = true;
+      if (window.parent !== window) window.parent.postMessage({ type: 'map:ready' }, window.location.origin);
+    });
+    map.on('error', () => {
+      if (!mapReadyForParent && window.parent !== window) window.parent.postMessage({ type: 'map:error' }, window.location.origin);
+    });
+
     map.on('load', function () {
       // 在初始地图样式加载完成后添加数据层
       if (!isSatelliteMode && !isStandardMode) {

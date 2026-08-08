@@ -20,7 +20,7 @@
   <!-- Core theme CSS (includes Bootstrap)-->
   <link href="css/styles.css" rel="stylesheet" />
   <!-- index css -->
-  <link href="css/index.css" rel="stylesheet" />
+  <link href="css/index.css?v=20260808-11" rel="stylesheet" />
   <!-- AOS Animation Library -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
@@ -128,7 +128,7 @@
 
       <div class="row justify-content-center">
         <div class="col-md-12" data-aos="fade-up" data-aos-delay="200">
-          <iframe src="./maps&data/CityMap.html" frameborder="0" style="width: 100%; height: 80vh; border-radius: 10px;"
+          <iframe data-map-embed src="./maps&data/CityMap.html" frameborder="0" style="width: 100%; height: 80vh; border-radius: 10px;"
             loading="lazy"></iframe>
         </div>
       </div>
@@ -143,7 +143,7 @@
       <div class="mb-4">
         <div class="bg-white rounded shadow-sm overflow-hidden d-flex" style="margin:0; padding:0;">
           <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
-            <iframe src="./maps&data/HousingPrice.html" frameborder="0"
+            <iframe data-map-embed src="./maps&data/HousingPrice.html" frameborder="0"
               style="width: 100%; height: 80vh; border-radius: 0;"
               loading="lazy"></iframe>
           </div>
@@ -273,7 +273,7 @@
             </div>
           </div>
           <div class="col-md-9" data-aos="fade-left" data-aos-delay="200" style="padding:0; margin:0;">
-            <iframe src="./maps&data/Transport.html" frameborder="0"
+            <iframe data-map-embed src="./maps&data/Transport.html" frameborder="0"
               style="width: 100%; height: 80vh; border-radius: 0;"
               loading="lazy"></iframe>
           </div>
@@ -290,7 +290,7 @@
       <div class="mb-4">
         <div class="bg-white rounded shadow-sm d-flex" style="margin:0; padding:0;">
           <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
-            <iframe src="./maps&data/IsochroneMap.html" frameborder="0"
+            <iframe data-map-embed src="./maps&data/IsochroneMap.html" frameborder="0"
               style="width: 100%; height: 80vh; border-radius: 0;"
               loading="lazy"></iframe>
           </div>
@@ -336,7 +336,7 @@
     <div class="row justify-content-center mt-3">
       <div class="col-md-12" data-aos="fade-up" data-aos-delay="200">
         <iframe
-          src="./maps&data/Crime2.html"
+          data-map-embed src="./maps&data/Crime2.html"
           frameborder="0"
           style="width: 100%; height: 80vh; border-radius: 0;"
           loading="lazy">
@@ -440,7 +440,7 @@
       <div class="mb-4">
         <div class="bg-white rounded shadow-sm d-flex" style="margin:0; padding:0;">
           <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
-            <iframe src="./maps&data/con_map.html" frameborder="0"
+            <iframe data-map-embed src="./maps&data/con_map.html" frameborder="0"
               style="width: 100%; height: 80vh; border-radius: 0;" loading="lazy"></iframe>
           </div>
           <div class="col-md-3 d-flex flex-column" data-aos="fade-left" data-aos-delay="100" style="padding:0; margin:0; position: relative;">
@@ -471,9 +471,9 @@
       <!-- 1. 页面标题 -->
       <h2 class="text-primary text-center mb-4" data-aos="fade-up">London Live Area Recommender</h2>
       <!-- 横向并列结构：左侧卡片，右侧地图 -->
-      <div class="d-flex align-items-stretch" style="margin:0; padding:0; height: 92vh;">
+      <div class="row g-0 align-items-stretch recommendation-layout" style="margin:0; padding:0;">
         <!-- 左侧：卡片说明区 -->
-        <div style="padding:0; margin:0; overflow-y: auto; width: calc(28% + 20px);" class="d-flex flex-column justify-content-start" data-aos="fade-right" data-aos-delay="100">
+        <div class="col-md-4 col-lg-3 d-flex flex-column justify-content-start recommendation-panel" data-aos="fade-right" data-aos-delay="100">
           <div class="w-100 h-100 p-0">
             <div class="card border-0 bg-white shadow-sm mb-0">
               <div class="card-header bg-primary text-white">
@@ -484,7 +484,7 @@
                   </button>
                 </div>
               </div>
-              <div class="card-body" style="overflow-y: auto; max-height: calc(92vh - 60px);">
+              <div class="card-body recommendation-panel-body">
                 <form novalidate>
                   <div class="row">
                     <!-- Budget + Safety：合并为一列（上下显示） -->
@@ -601,10 +601,10 @@
           </div>
         </div>
         <!-- 右侧：地图区域 -->
-        <div class="col-md-9" data-aos="fade-left" data-aos-delay="200" style="padding:0; margin:0; height: 100%;">
+        <div class="col-md-8 col-lg-9 recommender-map-column" data-aos="fade-left" data-aos-delay="200">
           <iframe
-            id="mapFrame"
-            src="./maps&data/sectormap.html"
+            id="mapFrame" data-map-embed
+            src="./maps&data/sectormap.html?v=20260808-2"
             frameborder="0"
             style="width: 100%; height: 100%; border: none;"
             loading="lazy">
@@ -679,7 +679,94 @@
   <!-- AOS Animation JS -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <!-- Core theme JS-->
-  <script src="js/scripts.js"></script>
+  <script src="js/scripts.js?v=20260808-nav"></script>
+
+  <script>
+    // Navigation contrast is essential, so do not depend on the optional AOS
+    // animation script to register this scroll listener.
+    window.syncNavContrast = function () {
+      const nav = document.getElementById('mainNav');
+      if (!nav) return;
+      const hero = document.querySelector('header.masthead');
+      const scrollOffset = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0,
+        document.scrollingElement?.scrollTop || 0
+      );
+      const heroAtTop = hero ? hero.getBoundingClientRect().top > -120 : false;
+      const atTop = scrollOffset < 200 && heroAtTop;
+      nav.classList.toggle('navbar-at-top', atTop);
+      nav.classList.toggle('navbar-shrink', !atTop);
+    };
+    window.addEventListener('scroll', window.syncNavContrast, { passive: true });
+    document.addEventListener('scroll', window.syncNavContrast, true);
+    window.addEventListener('load', window.syncNavContrast, { once: true });
+    window.syncNavContrast();
+    window.setInterval(window.syncNavContrast, 150);
+  </script>
+
+  <script>
+    // Give every embedded map a visible loading/error state. Map pages report
+    // readiness via postMessage once their Mapbox style has loaded.
+    document.querySelectorAll('iframe[data-map-embed]').forEach((frame) => {
+      const wrapper = document.createElement('div');
+      const status = document.createElement('div');
+      const message = document.createElement('span');
+      const retry = document.createElement('button');
+      const originalHeight = frame.style.height || '80vh';
+
+      wrapper.className = 'map-embed';
+      wrapper.style.height = originalHeight;
+      frame.parentNode.insertBefore(wrapper, frame);
+      wrapper.appendChild(frame);
+      frame.style.height = '100%';
+
+      status.className = 'map-embed-status';
+      message.textContent = 'Loading map…';
+      retry.type = 'button';
+      retry.className = 'btn btn-outline-primary btn-sm d-none';
+      retry.textContent = 'Retry';
+      status.append(message, retry);
+      wrapper.appendChild(status);
+
+      frame._mapStatus = { status, message, retry };
+      // This is the fallback for a map page that cannot send a readiness
+      // message (for example, if one of its third-party scripts is unavailable).
+      frame.addEventListener('load', () => {
+        status.classList.add('is-hidden');
+      });
+      retry.addEventListener('click', () => {
+        status.classList.remove('is-hidden');
+        message.textContent = 'Retrying map…';
+        retry.classList.add('d-none');
+        frame.src = frame.getAttribute('src');
+      });
+
+      window.setTimeout(() => {
+        if (!status.classList.contains('is-hidden')) {
+          message.textContent = 'Map is taking longer than expected.';
+          retry.classList.remove('d-none');
+        }
+      }, 15000);
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin || !event.data?.type?.startsWith('map:')) return;
+      const frame = Array.from(document.querySelectorAll('iframe[data-map-embed]'))
+        .find((candidate) => candidate.contentWindow === event.source);
+      const state = frame?._mapStatus;
+      if (!state) return;
+
+      if (event.data.type === 'map:ready') {
+        state.status.classList.add('is-hidden');
+      } else if (event.data.type === 'map:error') {
+        state.message.textContent = 'Map failed to load.';
+        state.retry.classList.remove('d-none');
+        state.status.classList.remove('is-hidden');
+      }
+    });
+  </script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {

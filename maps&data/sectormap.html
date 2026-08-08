@@ -14,11 +14,12 @@
 
     #recommendationCard {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 12px;
+      right: 12px;
       z-index: 10;
-      width: 340px;
-      max-height: 90vh;
+      box-sizing: border-box;
+      width: min(340px, calc(100% - 24px));
+      max-height: calc(100% - 24px);
       overflow-y: auto;
       background-color: rgba(255, 255, 255, 0.85);
       box-shadow: 0 0 10px rgba(244, 98, 58, 0.4);
@@ -69,11 +70,13 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
+      padding: 9px;
     }
 
     .recommend-card {
-      font-size: 0.85em;
-      padding: 6px;
+      font-size: 0.84em;
+      line-height: 1.35;
+      padding: 7px;
       border: 1px solid #ddd;
       border-radius: 6px;
       background: #fff;
@@ -100,7 +103,15 @@
     }
 
     .recommend-gap {
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+    }
+
+    #recommendationCard .card-header {
+      padding: 0.75rem 0.9rem;
+    }
+
+    #recommendationCard .card-header h6 {
+      font-size: 1.05rem;
     }
   </style>
 </head>
@@ -120,6 +131,15 @@
       style: 'mapbox://styles/mapbox/light-v11',
       center: [-0.12, 51.5],
       zoom: 10
+    });
+
+    let mapReadyForParent = false;
+    map.once('load', () => {
+      mapReadyForParent = true;
+      if (window.parent !== window) window.parent.postMessage({ type: 'map:ready' }, window.location.origin);
+    });
+    map.on('error', () => {
+      if (!mapReadyForParent && window.parent !== window) window.parent.postMessage({ type: 'map:error' }, window.location.origin);
     });
 
     function loadJson(url, callback) {

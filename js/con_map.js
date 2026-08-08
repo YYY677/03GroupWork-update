@@ -339,6 +339,15 @@ async function searchByPostcode(postcode, duration = 600) {
 }
 
 // 6. LSOA 图层加载与点击高亮统计
+let mapReadyForParent = false;
+map.once('load', () => {
+  mapReadyForParent = true;
+  if (window.parent !== window) window.parent.postMessage({ type: 'map:ready' }, window.location.origin);
+});
+map.on('error', () => {
+  if (!mapReadyForParent && window.parent !== window) window.parent.postMessage({ type: 'map:error' }, window.location.origin);
+});
+
 map.on('load', () => {
   // 静态 DOM 获取
   const infoPanel = document.getElementById('info-panel');

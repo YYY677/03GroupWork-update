@@ -1,8 +1,15 @@
-// Initialize AOS animation library
-AOS.init({
-    duration: 800,
-    once: true
-});
+// AOS is decorative. Its failure must not prevent essential navigation code
+// from registering its scroll handler.
+if (window.AOS) {
+    try {
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    } catch (error) {
+        console.warn('AOS animation disabled:', error);
+    }
+}
 
 window.addEventListener('DOMContentLoaded', event => {
 
@@ -78,5 +85,4 @@ document.addEventListener('fullscreenchange', () => {
         fullscreenToggle.textContent = 'Full Screen';
     }
 });
-
 
