@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Liveable London - Your Guide to Finding the Perfect Place to Live" />
+  <meta name="author" content="CASA Group" />
+  <title>Liveable London - Guidebook for choosing a rental area</title>
+  <!-- Favicon-->
+  <link rel="icon" type="image/x-icon" href="assets/OIP.jpg" />
+  <!-- Bootstrap Icons-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google fonts-->
+  <link href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic"
+    rel="stylesheet" type="text/css" />
+  <!-- SimpleLightbox plugin CSS-->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.css" rel="stylesheet" />
+  <!-- Core theme CSS (includes Bootstrap)-->
+  <link href="css/styles.css" rel="stylesheet" />
+  <!-- index css -->
+  <link href="css/index.css" rel="stylesheet" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+  <!-- Navigation-->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top py-2" id="mainNav">
+    <div class="container px-4 px-lg-5">
+      <a class="navbar-brand" href="#page-top">Portal</a>
+      <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto my-2 my-lg-0">
+          <!-- <li class="nav-item"><a class="nav-link" href="#about">Overview</a></li> -->
+          <li class="nav-item"><a class="nav-link" href="#intro">City Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="#housing">Price</a></li>
+          <li class="nav-item"><a class="nav-link" href="#transport">Transport</a></li>
+          <li class="nav-item"><a class="nav-link" href="#isochrone">Commute</a></li> 
+          <li class="nav-item"><a class="nav-link" href="#safety">Safety</a></li>
+          <li class="nav-item"><a class="nav-link" href="#convenience">Convenience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#selector">Recommender</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Masthead-->
+  <header class="page-section masthead">
+    <div class="container px-4 px-lg-5 h-100">
+      <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center">
+        <div class="col-lg-8 align-self-end">
+          <h2 class="text-white font-weight-bold">Liveable London</h2>
+          <hr class="divider" />
+        </div>
+        <div class="col-lg-8 align-self-baseline" id="masthead-content">
+          <p class="text-white-75 mb-5">
+            Find your ideal London neighborhood by balancing affordability, commute time, safety, convenience and so forth.
+          </p>
+          <div class="spinner-grow text-danger" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <button type="button" id="fullscreenToggle" class="btn btn-danger btn-xl mb-3" style="width: 300px;">
+            Fullscreen Mode (Recommended)
+          </button>
+          <div class="spinner-grow text-danger" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <br>
+          <a class="btn btn-primary btn-xl" href="#about">Start Exploring!</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About-->
+  <section class="bg-primary" id="about" style="position: relative; height: auto; padding: 3vh 0;">
+    <div class="container px-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-11 py-2 text-center">
+          <h3 class="text-white">Your Comprehensive London Living Guide</h3>
+          <hr class="divider" style="background-color: #fff;" />
+          <p class="text-white mb-4">
+            This platform provides comprehensive data analysis of London. Whether you're looking for affordability,
+            convenient transport options, or vibrant communities, we offer detailed insights on rental trends, commuting
+            options, safety indices, and amenities to help you find your perfect place to live.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction for London Map -->
+  <section id="intro" class="page-section" style="background-color: #ededed;">
+    <div style="position: absolute; top: 4vh; right: 5vw; width: 20vw; z-index: 1000;">
+      <button class="btn btn-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#content01">
+        <i class="bi bi-info-circle me-2"></i>Map Usage Guide
+      </button>
+      <div class="collapse mt-2" id="content01">
+        <div class="card card-body"
+          style="background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 0 10px rgba(0,0,0,0.3); z-index: 1000;">
+          <small>
+            - Control map content using sidebar sliders or button selections.<br>
+            - Click on 3D buildings for detailed information.<br>
+            - Use the mouse wheel to zoom and left-click drag to pan.<br>
+            - Right-click and drag to rotate your view and experience London from all angles.<br>
+          </small>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid px-1 px-lg-2">
+      <h2 class="text-primary text-center mb-2" data-aos="fade-up">London City Map Explorer</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10" data-aos="fade-down" data-aos-delay="100">
+          <div>
+            <p>
+              London, a vibrant global metropolis, features distinctive boroughs and communities. The interactive 3D map
+              allows you to explore London's urban structure, building layout, and geographical features, helping you
+              better understand the city's spatial distribution and unique character of each area.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-12" data-aos="fade-up" data-aos-delay="200">
+          <iframe src="./maps&data/CityMap.html" frameborder="0" style="width: 100%; height: 80vh; border-radius: 10px;"
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Housing Section -->
+  <section id="housing" class="page-section" style="background-color: #ededed;">
+    <div class="container-fluid px-1 px-lg-2">
+      <h2 class="text-primary text-center mb-2" data-aos="fade-up">Price & Rent Analysis</h2>
+
+      <div class="mb-4">
+        <div class="bg-white rounded shadow-sm overflow-hidden d-flex" style="margin:0; padding:0;">
+          <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
+            <iframe src="./maps&data/HousingPrice.html" frameborder="0"
+              style="width: 100%; height: 80vh; border-radius: 0;"
+              loading="lazy"></iframe>
+          </div>
+          <div class="col-md-3 d-flex flex-column" data-aos="fade-left" data-aos-delay="100" style="padding:0; margin:0; position: relative;">
+            <div class="w-100 h-100 p-3 text-white" style="border-radius:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('assets/price.jpg'); background-size: cover; background-position: center; color: white;">
+              <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 0, 0, 0.35); z-index: 1;"></div>
+              <div style="position: relative; z-index: 2;">
+                <div class="text-warning fs-5 fw-semibold mb-0 text-white">London housing price map: Visualize rent and property price distribution across London. Hover or click on areas for details and explore market trends interactively.</div>
+                <hr class="my-2" style="border-top: 1px solid #ccc;">
+                <p class="mb-0 text-white">
+                  Finding suitable accommodation is a crucial decision when living in London. The city offers diverse
+                  housing options, from apartments to terraced houses, from central areas to suburban communities. When
+                  choosing a place to live, consider factors including rent levels, property quality, community environment,
+                  and commute convenience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图表区域 -->
+      <div class="row mt-4 justify-content-center">
+        <!-- 租金趋势分析图表 -->
+        <div class="col-md-6 mb-4 px-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="bg-white p-3 rounded shadow-sm" style="min-height: 520px;">
+            <h5 class="text-primary">Rental Trends Analysis</h5>
+            <p class="small text-muted mb-3">The chart shows average rent levels and historical changes across London
+              boroughs, helping you understand price differences and market dynamics.</p>
+            <!-- 缩略图 -->
+            <iframe src="./maps&data/Borough_Rental.html" frameborder="0"
+              style="width: 100%; height: 350px; border-radius: 8px;" loading="lazy"></iframe>
+            <!-- View Larger按钮 -->
+            <button type="button" class="btn btn-outline-primary btn-sm mt-3" data-bs-toggle="modal"
+              data-bs-target="#rentalModal">View Larger</button>
+          </div>
+        </div>
+
+        <!-- 价格比较 & 预测图表 -->
+        <div class="col-md-6 mb-4 px-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="bg-white p-3 rounded shadow-sm" style="min-height: 520px;">
+            <h5 class="text-primary">Price Trends Comparison</h5>
+            <p class="small text-muted mb-3">Compare housing prices across different areas and their changing trends to
+              help you assess investment potential and long-term housing costs.</p>
+            <!-- 缩略图 -->
+            <iframe src="./maps&data/Borough_Propertyprice.html" frameborder="0"
+              style="width: 100%; height: 350px; border-radius: 8px;" loading="lazy"></iframe>
+            <!-- View Larger按钮 -->
+            <button type="button" class="btn btn-outline-primary btn-sm mt-3" data-bs-toggle="modal"
+              data-bs-target="#priceModal">View Larger</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 租金趋势分析弹窗 -->
+      <div class="modal fade" id="rentalModal" tabindex="-1" aria-labelledby="rentalModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="rentalModalLabel">Rental Trends Analysis</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <!-- 更大图表 -->
+              <iframe src="./maps&data/Borough_Rental.html" frameborder="0"
+                style="width: 100%; height: 500px; border-radius: 8px;" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 价格比较 & 预测弹窗 -->
+      <div class="modal fade" id="priceModal" tabindex="-1" aria-labelledby="priceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 80%; max-height: 80%;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="priceModalLabel">Price Trends Comparison</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="overflow-y: auto; height: 85vh;">
+              <!-- 更大图表 -->
+              <iframe src="./maps&data/Borough_Propertyprice.html" frameborder="0"
+                style="width: 100%; height: 100%; border-radius: 8px;" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Transport Section -->
+  <section id="transport" class="page-section" style="background-color: #ededed;">
+    <div class="container-fluid px-1 px-lg-2">
+      <h2 class="text-primary text-center mb-2" data-aos="fade-up">London Transport Network</h2>
+      <div class="mb-4">
+        <div class="bg-white rounded shadow-sm d-flex" style="margin:0; padding:0;">
+          <div class="col-md-3 d-flex flex-column" data-aos="fade-right" data-aos-delay="100" style="padding:0; margin:0; position: relative;">
+            <div class="w-100 h-100 p-3 text-white" style="border-radius:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('assets/trans.jpg'); background-size: cover; background-position: center; color: white;">
+              <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(126, 183, 227, 0.35); z-index: 1;"></div>
+              <div style="position: relative; z-index: 2;">
+                <div class="text-warning fs-5 fw-semibold mb-0 text-white">London transport map: Explore the connectivity of London's bus, tube, DLR, and train networks. Click lines or stations for more info and plan your commute visually.</div>
+                <hr class="my-2" style="border-top: 1px solid #ccc;">
+                <p class="mb-0 text-white">
+                  Understanding London's transport network is crucial when choosing your ideal place to live. London boasts
+                  an extensive public transport system including the iconic red double-decker buses, the Underground,
+                  Docklands Light Railway (DLR), and trains, offering diverse travel options throughout the city.
+                </p>
+                <!-- Transport Tips button moved here, after the text, in z-index:2 area -->
+                <div class="mt-3">
+                  <button class="btn btn-primary w-100 mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#transportTips">
+                    <i class="bi bi-info-circle me-2"></i>Transport Tips
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Keep collapse card at the end of .col-md-3, outside the overlay card, for logic and accessibility -->
+            <div class="collapse mt-2 card card-body"
+              id="transportTips"
+              style="background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 0 10px rgba(0,0,0,0.3); color: #000; z-index: 1050; max-height: 60%; overflow-y: auto;">
+              <p class="mb-1">Use an Oyster card or contactless payment to save on fares.</p>
+              <p class="mb-1">Peak hours (07:30–09:30, 16:00–19:00) have higher fares.</p>
+              <p class="mb-1">Plan journeys with Citymapper or TfL Go apps.</p>
+              <p class="mb-1">Consider Santander Cycles for short trips.</p>
+              <p class="mb-0">Zones 1–3 cover most popular areas.</p>
+            </div>
+          </div>
+          <div class="col-md-9" data-aos="fade-left" data-aos-delay="200" style="padding:0; margin:0;">
+            <iframe src="./maps&data/Transport.html" frameborder="0"
+              style="width: 100%; height: 80vh; border-radius: 0;"
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Isochrone Section -->
+  <section id="isochrone" class="page-section" style="background-color: #ededed;">
+    <div class="container-fluid px-1 px-lg-2">
+      <h2 class="text-primary text-center mb-2" data-aos="fade-up">Travel Time & Accessibility</h2>
+      <div class="mb-4">
+        <div class="bg-white rounded shadow-sm d-flex" style="margin:0; padding:0;">
+          <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
+            <iframe src="./maps&data/IsochroneMap.html" frameborder="0"
+              style="width: 100%; height: 80vh; border-radius: 0;"
+              loading="lazy"></iframe>
+          </div>
+          <div class="col-md-3 d-flex flex-column" data-aos="fade-left" data-aos-delay="100" style="padding:0; margin:0; position: relative;">
+            <div class="w-100 h-100 p-3 text-white" style="border-radius:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('assets/iso.jpg'); background-size: cover; background-position: center; color: white;">
+              <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(85,7,77,0.35); z-index: 1;"></div>
+              <div style="position: relative; z-index: 2;">
+                <div class="text-warning fs-5 fw-semibold mb-0 text-white">Isochrone map: Visualize reachable areas within set travel times. Adjust starting points and time intervals to see commute accessibility across London.</div>
+                <hr class="my-2" style="border-top: 1px solid #ccc;">
+                <p class="mb-0 text-white">
+                  Commute time is often a decisive factor when choosing where to live in London. Isochrone maps show you
+                  areas that can be reached within specific time frames from different starting points, helping you evaluate
+                  commute times and convenience.
+                </p>
+                <p class="median text-primary fst-italic mb-2 text-white">
+                  <i class="bi bi-lightbulb me-2"></i>Pro tip: Areas within a 30-minute commute of your workplace often
+                  provide the best balance between affordability and convenience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Safety Section -->
+<section id="safety" class="page-section" style="background-color: #ededed;">
+  <div class="container-fluid px-1 px-lg-2">
+    <!-- Section title -->
+    <h2 class="text-primary text-center mb-2" data-aos="fade-up">London Safety Analysis</h2>
+    <!-- Vertical layout -->
+    <div class="row justify-content-center">
+      <div class="col-lg-10" data-aos="fade-down" data-aos-delay="100">
+        <div>
+          <p>
+            Safety is a crucial consideration when choosing where to live. Understanding crime rates and safety
+            conditions across London LSOAs helps you make more informed decisions about your potential home.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center mt-3">
+      <div class="col-md-12" data-aos="fade-up" data-aos-delay="200">
+        <iframe
+          src="./maps&data/Crime2.html"
+          frameborder="0"
+          style="width: 100%; height: 80vh; border-radius: 0;"
+          loading="lazy">
+        </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Convenience Section -->
+  <section id="convenience" class="page-section" style="background-color: #ededed;">
+    <div style="position: absolute; top: 4vh; right: 5vw; width: 20vw; z-index: 1000;">
+      <button class="btn btn-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#content01">
+        <i class="bi bi-info-circle me-2"></i>Amenity Types
+      </button>
+      <div class="collapse mt-2" id="content01">
+        <div class="card card-body"
+          style="background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 0 10px rgba(0,0,0,0.3); z-index: 1000;">
+              <div class="card-body p-0">
+                <div class="accordion" id="convenienceAccordion">
+                  <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingOne">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Shopping & Daily Needs
+                      </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                      data-bs-parent="#convenienceAccordion">
+                      <div class="accordion-body">
+                        <ul class="list-group list-group-flush small">
+                          <li class="list-group-item border-0 ps-0">Supermarkets (e.g. M&S, Waitrose)</li>
+                          <li class="list-group-item border-0 ps-0">Convenience Stores (e.g. Tesco Express, Co-op)</li>
+                          <li class="list-group-item border-0 ps-0">Shopping Mall (e.g. Westfield, The O2)</li>
+                          <li class="list-group-item border-0 ps-0">Markets (e.g. Borough Market, Camden)</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingTwo">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Dining Rooms
+                      </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                      data-bs-parent="#convenienceAccordion">
+                      <div class="accordion-body">
+                        <ul class="list-group list-group-flush small">
+                          <li class="list-group-item border-0 ps-0">Fast Food (e.g. KFC, McDonald's)</li>
+                          <li class="list-group-item border-0 ps-0">Cafe (e.g. Nero, Costa)</li>
+                          <li class="list-group-item border-0 ps-0">Bars (e.g. Connaught)</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingThree">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Healthcare
+                      </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                      data-bs-parent="#convenienceAccordion">
+                      <div class="accordion-body">
+                        <ul class="list-group list-group-flush small">
+                          <li class="list-group-item border-0 ps-0">Hospitals (NHS and private)</li>
+                          <li class="list-group-item border-0 ps-0">GP Clinics</li>
+                          <li class="list-group-item border-0 ps-0">Pharmacies (Boots, Superdrug)</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingFour">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        Leisure & Wellbeing
+                      </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                      data-bs-parent="#convenienceAccordion">
+                      <div class="accordion-body">
+                        <ul class="list-group list-group-flush small">
+                          <li class="list-group-item border-0 ps-0">Green Parks (e.g. Hyde Park, St James's Park)</li>
+                          <li class="list-group-item border-0 ps-0">Sports Centres</li>
+                          <li class="list-group-item border-0 ps-0">Fitness Centres</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    <div class="container-fluid px-1 px-lg-2">
+      <h2 class="text-primary text-center mb-2" data-aos="fade-up">Amenities & Convenience Analysis</h2>
+      <div class="mb-4">
+        <div class="bg-white rounded shadow-sm d-flex" style="margin:0; padding:0;">
+          <div class="col-md-9" data-aos="fade-right" data-aos-delay="200" style="padding:0; margin:0;">
+            <iframe src="./maps&data/con_map.html" frameborder="0"
+              style="width: 100%; height: 80vh; border-radius: 0;" loading="lazy"></iframe>
+          </div>
+          <div class="col-md-3 d-flex flex-column" data-aos="fade-left" data-aos-delay="100" style="padding:0; margin:0; position: relative;">
+            <div class="w-100 h-100 p-3 text-white" style="border-radius:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('assets/con1.jpg'); background-size: cover; background-position: center; color: white;">
+              <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,105,0,0.35); z-index: 1;"></div>
+              <div style="position: relative; z-index: 2;">
+                <div class="text-warning fs-5 fw-semibold mb-0 text-white">Amenity distribution map: View nearby services like shops, food, parks, and healthcare. Explore density by LSOA.</div>
+                <hr class="my-2" style="border-top: 1px solid #ccc;">
+                <p class="mb-0 text-white">
+                  This map shows the location of shops related to amenities such as supermarkets,
+                  shopping malls, food and drink outlets, hospitals, pharmacies, parks and sports centres contained in various lsoa areas of London.
+                  You can get statistics on all the shops within walking distance by entering your postcode
+                  and selecting the walking time according to the target area you are interested in.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Area Selector Section -->
+  <section id="selector" class="page-section" style="background-color: #ededed;">
+    <div class="container-fluid px-4 px-lg-5">
+      <!-- 1. 页面标题 -->
+      <h2 class="text-primary text-center mb-4" data-aos="fade-up">London Live Area Recommender</h2>
+      <!-- 横向并列结构：左侧卡片，右侧地图 -->
+      <div class="d-flex align-items-stretch" style="margin:0; padding:0; height: 92vh;">
+        <!-- 左侧：卡片说明区 -->
+        <div style="padding:0; margin:0; overflow-y: auto; width: calc(28% + 20px);" class="d-flex flex-column justify-content-start" data-aos="fade-right" data-aos-delay="100">
+          <div class="w-100 h-100 p-0">
+            <div class="card border-0 bg-white shadow-sm mb-0">
+              <div class="card-header bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h5 class="my-0">Set Your Preferences</h5>
+                  <button type="button" class="btn btn-sm custom-info-btn ms-2" data-bs-toggle="modal" data-bs-target="#logicModal" title="See how we calculate recommendations">
+                    <i class="bi bi-info-circle fs-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body" style="overflow-y: auto; max-height: calc(92vh - 60px);">
+                <form novalidate>
+                  <div class="row">
+                    <!-- Budget + Safety：合并为一列（上下显示） -->
+                    <div class="col-12 mb-3">
+                      <!-- Budget -->
+                      <div class="mb-3">
+                        <label for="budgetRange" class="form-label d-flex justify-content-between">
+                          <span><i class="bi bi-cash-coin me-2"></i>Monthly Budget</span>
+                          <span class="text-primary" id="budgetValue">£3000</span>
+                        </label>
+                        <input type="range" class="form-range" min="1000" max="6000" step="50" value="3000" id="budgetRange">
+                        <div class="d-flex justify-content-between small">
+                          <span>£1000</span>
+                          <span>£6000+</span>
+                        </div>
+                      </div>
+                      <!-- Security -->
+                      <div class="mb-3">
+                        <label for="safetyPercentile" class="form-label d-flex justify-content-between align-items-center">
+                          <span><i class="bi bi-shield-check me-2"></i>Top Safety Percentile</span>
+                          <span class="text-primary" id="safetyValue">Top 57%</span>
+                        </label>
+                        <input type="range" class="form-range" id="safetyPercentile" min="0" max="6" step="1" value="3" list="safetyTicks">
+                        <datalist id="safetyTicks">
+                          <option value="0" label="14%"></option>
+                          <option value="1" label="29%"></option>
+                          <option value="2" label="43%"></option>
+                          <option value="3" label="57%"></option>
+                          <option value="4" label="71%"></option>
+                          <option value="5" label="86%"></option>
+                          <option value="6" label="100%"></option>
+                        </datalist>
+                        <div class="d-flex justify-content-between small">
+                          <span>Top 14%</span>
+                          <span>Top 100%</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- 2. Commute (time + postcode) -->
+                    <div class="col-12 mb-3">
+                      <label for="commutePostcode" class="form-label">
+                        <i class="bi bi-geo-alt me-2"></i>Commute Destination
+                      </label>
+                      <input type="text" class="form-control mb-2" id="commutePostcode" value="WC1E 6BT" placeholder="e.g. EC1A 1BB or W1D 3QH">
+                      <label class="form-label mt-2">
+                        <i class="bi bi-clock-history me-2"></i>Max Commute Time
+                      </label>
+                      <div class="btn-group w-100 small-text-btn" role="group" id="commuteButtons">
+                        <button type="button" class="btn btn-outline-primary" data-value="15">15<br><small>min</small></button>
+                        <button type="button" class="btn btn-outline-primary active" data-value="30">30<br><small>min</small></button>
+                        <button type="button" class="btn btn-outline-primary" data-value="45">45<br><small>min</small></button>
+                        <button type="button" class="btn btn-outline-primary" data-value="60">60<br><small>min</small></button>
+                      </div>
+                    </div>
+                    <!-- 4. Convenience（身份+权重）-->
+                    <div class="col-12 mb-3">
+                      <label class="form-label d-flex align-items-center">
+                        <i class="bi bi-puzzle me-2"></i>Convenience
+                        <button type="button" class="btn btn-sm btn-link text-info ms-2 p-0" data-bs-toggle="tooltip"
+                          title="Choose your identity to auto-set convenience preferences, or customise them manually.">
+                          
+                        </button>
+                      </label>
+                      <div class="fw-semibold mb-1 text-muted" style="font-size: 0.85rem;">
+                        Your Identity
+                      </div>
+                      <div class="btn-group w-100 mb-2" role="group" id="identityButtons">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" data-value="student">Student</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-value="professional">Professional</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-value="family">Family</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-value="retiree">Retiree</button>
+                      </div>
+                      <button type="button" class="btn btn-outline-dark w-100 mb-2" id="toggleCustomBtn">
+                        Set Custom Preferences
+                      </button>
+                      <div id="customWeightsPanel" class="border rounded p-3" style="display: none; background: #f9f9f9;">
+                        <div class="row g-2">
+                          <!-- Shop -->
+                          <div class="col-6 col-md-3" style="min-width: 80px;">
+                            <label class="form-label text-center w-100">Shop</label>
+                            <input type="number" class="form-control text-center" id="weightShop" min="0" max="5">
+                          </div>
+                          <!-- Health -->
+                          <div class="col-6 col-md-3" style="min-width: 80px;">
+                            <label class="form-label text-center w-100">Health</label>
+                            <input type="number" class="form-control text-center" id="weightHealth" min="0" max="5">
+                          </div>
+                          <!-- Food -->
+                          <div class="col-6 col-md-3" style="min-width: 80px;">
+                            <label class="form-label text-center w-100">Food</label>
+                            <input type="number" class="form-control text-center" id="weightFood" min="0" max="5">
+                          </div>
+                          <!-- Leisure -->
+                          <div class="col-6 col-md-3" style="min-width: 80px;">
+                            <label class="form-label text-center w-100">Leisure</label>
+                            <input type="number" class="form-control text-center" id="weightLeisure" min="0" max="5">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- 按钮 -->
+                  <div class="row">
+                    <div class="col-12">
+                      <div id="recommendationValidation" class="text-danger small mb-2" role="alert" aria-live="polite"></div>
+                      <button type="button" class="btn btn-primary w-100 mt-2" id="findAreasBtn">
+                        <i class="bi bi-search me-2"></i>Find Suitable Areas
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧：地图区域 -->
+        <div class="col-md-9" data-aos="fade-left" data-aos-delay="200" style="padding:0; margin:0; height: 100%;">
+          <iframe
+            id="mapFrame"
+            src="./maps&data/sectormap.html"
+            frameborder="0"
+            style="width: 100%; height: 100%; border: none;"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal fade" id="logicModal" tabindex="-1" aria-labelledby="logicModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-primary" id="logicModalLabel">How Are Recommendations Calculated?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>1. Budget</strong>: Filters out areas where the average monthly rent exceeds your selected budget.</p>
+          <p><strong>2. Safety</strong>: Ranks areas by crime rate percentile, keeping those within your selected range.</p>
+          <p><strong>3. Commute</strong>: Calculate commuting time and filter areas using NI Travel Isochrones and the user-input postcode.</p>
+          <p><strong>4. Convenience Score</strong>: Each area is scored by weighted accessibility to:</p>
+          <ul>
+            <li><strong>Shops</strong> (e.g., supermarkets)</li>
+            <li><strong>Health facilities</strong> (e.g., clinics, pharmacies)</li>
+            <li><strong>Food spots</strong> (e.g., restaurants, takeaways)</li>
+            <li><strong>Leisure</strong> (e.g., parks, gyms)</li>
+          </ul>
+          <p>The total convenience score is computed as a weighted sum based on your selected identity or custom preferences.</p>
+          <hr>
+        </div>        
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer-->
+  <footer class="bg-primary text-white py-5">
+    <div class="container px-4 px-lg-5">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <h5>Web Builder</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-person-circle me-2"></i><a href="https://github.com/YYY677" class="text-white text-decoration-underline">Lianghao Yu</a>  - City/Transport/Commute/Price Map</li>
+            <li><i class="bi bi-person-circle me-2"></i><a href="https://github.com/Geor99e" class="text-white text-decoration-underline">Haoda Yang</a>   - Safety Map</li>
+            <li><i class="bi bi-person-circle me-2"></i><a href="https://github.com/NeridaChen" class="text-white text-decoration-underline">Huiting Chen</a> - Convenience Map</li>
+            <li><i class="bi bi-person-circle me-2"></i><a href="https://github.com/1339093" class="text-white text-decoration-underline">Ruonan Zhu</a>   - Recommender</li>
+          </ul>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5>Contact Us</h5>
+          <ul class="list-unstyled">
+            <li><a href="https://github.com/YYY677/03GroupWork" class="text-white text-decoration-underline">https://github.com/YYY677/03GroupWork</a></li>
+            <li><i class="bi bi-geo-alt me-2"></i>University College London</li>
+            <li>
+              <a href="#" class="text-white-50 me-2"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="text-white-50 me-2"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-white-50 me-2"><i class="bi bi-github"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="small text-center text-white-50 mt-3">
+        Group 4 &copy; 2025 - CASA0003 Group Project - Liveable London
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap core JS-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SimpleLightbox plugin JS-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.js"></script>
+  <!-- AOS Animation JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Core theme JS-->
+  <script src="js/scripts.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+    // Budget slider display 预算滑杆
+      const budgetRange = document.getElementById('budgetRange');
+      const budgetValue = document.getElementById('budgetValue');
+
+      if (budgetRange && budgetValue) {
+        budgetRange.addEventListener('input', function () {
+          budgetValue.textContent = '£' + this.value;
+        });
+      }
+    // 安全性吸附
+    const slider = document.getElementById('safetyPercentile');
+    const safetyDisplay = document.getElementById('safetyValue');
+    const safetyValues = [14, 29, 43, 57, 71, 86, 100];
+  
+    slider.addEventListener('input', () => {
+      const index = Math.max(0, Math.min(6, parseInt(slider.value)));
+      const value = safetyValues[index];
+      safetyDisplay.textContent = `Top ${value}%`;
+    });
+  
+    // button highlight
+    const commuteButtons = document.querySelectorAll("#commuteButtons button");
+  
+    commuteButtons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        commuteButtons.forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+        const selectedValue = this.getAttribute("data-value");
+        console.log("Selected commute time:", selectedValue);
+      });
+    });
+  
+    // 默认权重
+    const defaultWeights = {
+      student:      { shop: 2, health: 1, food: 4, leisure: 3 },
+      professional: { shop: 3, health: 2, food: 3, leisure: 2 },
+      family:       { shop: 3, health: 4, food: 2, leisure: 1 },
+      retiree:      { shop: 2, health: 5, food: 1, leisure: 2 }
+    };
+  
+    let currentWeight = { ...defaultWeights.student }; // 当前便利性权重
+  
+    // 自定义按钮逻辑
+    const toggleBtn = document.getElementById("toggleCustomBtn");
+    const panel = document.getElementById("customWeightsPanel");
+  
+    toggleBtn.addEventListener("click", function () {
+      const isVisible = panel.style.display === "block";
+      panel.style.display = isVisible ? "none" : "block";
+      if (!isVisible) {
+        updateCustomWeightsUI();
+      }
+    });
+  
+    // 更新权重输入框内容
+    function updateCustomWeightsUI() {
+      document.getElementById("weightShop").value = currentWeight.shop ?? '';
+      document.getElementById("weightHealth").value = currentWeight.health ?? '';
+      document.getElementById("weightFood").value = currentWeight.food ?? '';
+      document.getElementById("weightLeisure").value = currentWeight.leisure ?? '';
+    }
+  
+    // 验证权重总和为 10
+    const inputs = [
+      document.getElementById("weightShop"),
+      document.getElementById("weightHealth"),
+      document.getElementById("weightFood"),
+      document.getElementById("weightLeisure"),
+    ];
+  
+    const submitBtn = document.getElementById("findAreasBtn");
+    const recommendationValidation = document.getElementById("recommendationValidation");
+    const warningDiv = document.createElement("div");
+    warningDiv.className = "text-danger mt-2 small";
+    warningDiv.innerText = "Total weight must equal 10.";
+    warningDiv.style.display = "none";
+    document.getElementById("customWeightsPanel").appendChild(warningDiv);
+  
+    inputs.forEach((input) => {
+      input.addEventListener("input", validateWeights);
+    });
+  
+    function validateWeights() {
+      const total = inputs.reduce((sum, input) => {
+        const val = parseInt(input.value, 10);
+        return sum + (isNaN(val) ? 0 : val);
+      }, 0);
+  
+      if (total !== 10) {
+        warningDiv.style.display = "block";
+        submitBtn.disabled = true;
+      } else {
+        warningDiv.style.display = "none";
+        submitBtn.disabled = false;
+      }
+    }
+    // 获取iframe对象
+    const mapFrame = document.getElementById('mapFrame');
+  
+    submitBtn.addEventListener('click', () => {
+      // 获取用户输入的数据
+      const budget = parseInt(document.getElementById("budgetRange").value, 10);
+      const safetyIdx = parseInt(document.getElementById("safetyPercentile").value, 10);
+      const safetyPercentiles = [14, 29, 43, 57, 71, 86, 100];
+      const safety = safetyPercentiles[safetyIdx];
+      const commutePostcode = document.getElementById("commutePostcode").value.trim();
+      const commuteTimeBtn = document.querySelector("#commuteButtons .active");
+      const commuteTime = commuteTimeBtn ? parseInt(commuteTimeBtn.dataset.value, 10) : 30;
+  
+      let weight = {};
+  
+      if (panel.style.display === "block") {
+        weight.shop = parseInt(document.getElementById("weightShop").value, 10) || 0;
+        weight.health = parseInt(document.getElementById("weightHealth").value, 10) || 0;
+        weight.food = parseInt(document.getElementById("weightFood").value, 10) || 0;
+        weight.leisure = parseInt(document.getElementById("weightLeisure").value, 10) || 0;
+      } else {
+        weight = currentWeight; // 使用默认
+      }
+  
+      if (!commutePostcode) {
+        recommendationValidation.textContent = 'Please enter a commute destination before generating recommendations.';
+        document.getElementById("commutePostcode").focus();
+        return;
+      }
+
+      const weightValues = ['shop', 'health', 'food', 'leisure'].map(key => Number(weight[key]));
+      if (!weightValues.every(Number.isFinite) || weightValues.reduce((sum, value) => sum + value, 0) !== 10) {
+        recommendationValidation.textContent = 'Please choose an identity or provide custom convenience weights that total 10.';
+        return;
+      }
+
+      recommendationValidation.textContent = '';
+
+      // 构造消息对象
+      const preferences = {
+        budget,
+        safety,
+        commutePostcode,
+        commuteTime,
+        weight
+      };
+  
+      // Send a typed message to the same-origin recommendation iframe.
+      mapFrame.contentWindow.postMessage(
+        { type: 'recommendation:submit', preferences },
+        window.location.origin
+      );
+    });
+  
+    const identityButtons = document.querySelectorAll("#identityButtons button");
+    identityButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        identityButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const identity = btn.dataset.value;
+        currentWeight = { ...defaultWeights[identity] };
+      });
+    });
+  
+    });
+  </script>
+  <!-- 点击空白处关闭 transportTips 折叠内容 -->
+  <script>
+    // 点击空白处关闭 transportTips 折叠内容
+    document.addEventListener('click', function (event) {
+      const tipsCard = document.getElementById('transportTips');
+      const tipsButton = document.querySelector('[data-bs-target="#transportTips"]');
+      
+      if (tipsCard && tipsButton && tipsCard.classList.contains('show')) {
+        const isClickInside = tipsCard.contains(event.target) || tipsButton.contains(event.target);
+        if (!isClickInside) {
+          const collapseInstance = bootstrap.Collapse.getInstance(tipsCard) || new bootstrap.Collapse(tipsCard, { toggle: false });
+          collapseInstance.hide();
+        }
+      }
+    });
+  </script>
+  </body>
+  </html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map 8</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.js"></script>
+  <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+  <!-- kd-tree -->
+  <script src="https://unpkg.com/kd-tree-javascript@1.0.3/kdTree-min.js"></script>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- geocoder -->
+  <script
+    src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.3/mapbox-gl-geocoder.min.js"></script>
+  <link rel="stylesheet"
+    href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.3/mapbox-gl-geocoder.css" type="text/css">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Core theme CSS (includes Bootstrap)-->
+  <!-- <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet"> -->
+  <link href="../css/styles.css" rel="stylesheet" />
+
+  <!-- Turf.js for spatial analysis -->
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container1 {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .legend {
+      padding: 10px 12px;
+      font: 16px Arial, Helvetica, sans-serif;
+      background: white;
+      background: rgba(255, 255, 255, 0.8);
+      line-height: 28px;
+      color: #555;
+      position: absolute;
+      bottom: 30px;
+      left: 10px;
+      z-index: 1;
+    }
+
+    .legend h4 {
+      text-align: left;
+      font-size: 18px;
+      margin: 6px 0px;
+      color: #777;
+    }
+
+    .legend span {
+      position: relative;
+      bottom: 3px;
+    }
+
+    .legend i {
+      width: 22px;
+      height: 22px;
+      float: left;
+      margin: 0 10px 0 0;
+      opacity: 0.7;
+    }
+
+    .map-overlay {
+      position: absolute;
+      width: 250px;
+      top: 0;
+      left: 0;
+      padding: 10px;
+    }
+
+    .info {
+      padding: 6px 8px;
+      /* font: 14px/16px sans-serif; */
+      background: white;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      width: 250px;
+      top: 10px;
+      left: 10px;
+      margin-bottom: 20px;
+      z-index: 1;
+    }
+
+    /* Control the style of input box */
+    .mapboxgl-ctrl-geocoder {
+      width: 350px !important;
+      margin: 20px !important;
+      background-color: white !important;
+      border: 2px solid #f4623a !important;
+      box-shadow: 0 0 6px rgba(244, 98, 58, 0.4) !important;
+      border-radius: 8px !important;
+      z-index: 10 !important;
+      transition: box-shadow 0.2s, border 0.2s;
+    }
+
+    .mapboxgl-ctrl-geocoder input {
+      font-size: 16px !important;
+      font-weight: 500 !important;
+      color: #333 !important;
+      background-color: #fff !important;
+      border-radius: 6px !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .mapboxgl-ctrl-geocoder:hover,
+    .mapboxgl-ctrl-geocoder input:focus {
+      border: 2px solid #f4623a !important;
+      box-shadow: 0 0 14px rgba(244, 98, 58, 0.75) !important;
+    }
+
+    /* 添加信息展示样式 */
+    .info-panel {
+      position: fixed;
+      top: 80px;
+      right: 40px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 99;
+      width: 220px;
+      transition: all 0.3s ease;
+      border-left: 4px solid #f4623a;
+      display: none;
+    }
+
+    .info-panel:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .info-item {
+      margin: 4px 0;
+      line-height: 1.5;
+    }
+
+    .info-label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .info-value {
+      color: #0056b3;
+    }
+
+    .mapboxgl-popup {
+      width: 200px;
+      font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    }
+
+    .echart-popup {
+      width: 400px;
+      height: 300px;
+    }
+
+    .mapboxgl-popup-content {
+      padding: 4px;
+      width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: cadetblue 0px 0px 10px;
+      transition: width 0.3s ease;
+    }
+
+    .mapboxgl-popup-close-button {
+      font-size: 16px;
+      color: #333;
+      top: 5px;
+      right: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container1">
+    <div id="map"></div>
+    <div class="map-overlay">
+      <div class="info">
+        <div id="info">
+          <b>Two ways to search</b> <i class="bi bi-search"></i> <br />
+          <span class="badge text-bg-secondary me-1">1</span> Use the search box above<br />
+          <span class="badge text-bg-secondary me-1">2</span> Click the button below, then click the map<br />
+        </div>
+        <div style="margin-top: 20px;">
+          <b>Control Isochrone Map: </b>
+          <button id="Isoch_click" class="btn btn-primary btn-sm mt-2">Click to display Isochrone Map</button> <br><br>
+          <button id="Isoch_remove" class="btn btn-danger btn-sm">Remove current Isochrone Map</button> <br><br>
+        </div>
+        <input type="checkbox" id="toggle-Boroughs">
+        <b><label for="toggle-Boroughs">Boroughs</label></b>
+        &nbsp;
+        <input type="checkbox" id="toggle-LSOAs">
+        <b><label for="toggle-LSOAs">LSOAs</label></b>
+      </div>
+
+      <p style="margin-left: 10px;">
+        <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWidthExample"
+          aria-expanded="false" aria-controls="collapseWidthExample">
+          Check Source
+        </button>
+      </p>
+      <div style="min-height: 120px; margin-left: 10px;">
+        <div class="collapse collapse-horizontal" id="collapseWidthExample">
+          <div class="card card-body" style="width: 250px; font-size: 16px; line-height: 1.6;">
+            <div>
+              <strong>UK Travel Area Isochrones: </strong>
+              <a href="https://geoportal.statistics.gov.uk/search?collection=Dataset&q=UK%20Travel%20Area%20Isochrones"
+                target="_blank">
+                ONS
+              </a>
+            </div>
+            <div>
+              <strong>Reference project: </strong>
+              <a href="https://github.com/pbarber/uk-isochrones-map" target="_blank">
+                pbarber
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <i class="bi bi-bell-fill text-primary me-2"></i> <!-- Bootstrap 官方铃铛图标 -->
+          <strong class="me-auto">Notification</strong>
+          <small id="toastTime"></small> <!-- 这里会填充时间 -->
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+          Welcome to use Isochrone Map! <br> Click legend to filter!
+        </div>
+      </div>
+    </div>
+
+    <!-- 添加信息面板 -->
+    <div id="borough-info" class="info-panel">
+      <b class="text-primary"><i class="bi bi-building"></i> Borough information</b>
+      <div class="info-item">
+        <span class="info-label">Name:</span>
+        <span id="borough-name" class="info-value">Click a borough</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Code:</span>
+        <span id="borough-code" class="info-value">Click a borough</span>
+      </div>
+    </div>
+
+    <div id="lsoa-info" class="info-panel">
+      <b class="text-primary"><i class="bi bi-geo-alt"></i> LSOA information</b>
+      <div class="info-item">
+        <span class="info-label">Name:</span>
+        <span id="lsoa-name" class="info-value">Click a LSOA</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Code:</span>
+        <span id="lsoa-code" class="info-value">Click a LSOA</span>
+      </div>
+    </div>
+
+    <div class="legend" id="legend">
+      <h4>Area accessible in:</h4>
+      <b>click to filter</b><br>
+      <i onclick="legendClicked(this, 15)" style="background: rgb(254, 203, 28);"></i><span
+        onclick="legendClicked(this, 15)">15 minutes</span><br>
+      <i onclick="legendClicked(this, 30)" style="background: rgb(253, 105, 12);"></i><span
+        onclick="legendClicked(this, 30)">30 minutes</span><br>
+      <i onclick="legendClicked(this, 45)" style="background: rgb(191, 0, 23);"></i><span
+        onclick="legendClicked(this, 45)">45 minutes</span><br>
+      <i onclick="legendClicked(this, 60)" style="background: rgb(85, 0, 77);"></i><span
+        onclick="legendClicked(this, 60)">60 minutes</span><br>
+    </div>
+  </div>
+
+  <script>
+    let geojson = null;
+    let areas = null;
+    let searchTree = null;
+    let customData = null;
+    let hoveredFeatureId = null;
+    let price = null;
+    let coordinates = null;
+    let searchMarker;
+    // 添加LSOA特征变量
+    let lsoaFeatures = [];
+
+    mapboxgl.accessToken = 'pk.eyJ1IjoieXV1eSIsImEiOiJjbTV6Nm9oMTgwMTZoMmpzZHNreGVrc3VsIn0.ohpsCdG3ASwD2ViFYw4e9g';
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/light-v9',
+      center: [-0.132231, 51.524821],
+      zoom: 10
+    });
+
+    map.on('load', () => {
+      //#region 
+      map.addSource('LondonBoroughs', {
+        type: 'geojson',
+        data: './data/London_Boroughs.geojson'
+      });
+
+      // 添加 borough 面图层
+      map.addLayer({
+        id: 'LocalAuthorities',
+        type: 'fill',
+        source: 'LondonBoroughs',
+        layout: {
+          visibility: 'none'
+        },
+        paint: {
+          'fill-color': '#000',
+          'fill-opacity': 0.1
+        }
+      });
+
+      // 添加高亮边界图层（初始隐藏）
+      map.addLayer({
+        id: 'highlight',
+        type: 'line',
+        source: 'LondonBoroughs',
+        layout: {
+          visibility: 'none'
+        },
+        paint: {
+          'line-color': 'rgba(0, 0, 0, 0.5)',
+          'line-width': 3
+        },
+        filter: ['==', 'name', ''] // 初始无匹配
+      });
+
+      // hover 高亮逻辑
+      map.on('mousemove', (e) => {
+        const features = map.queryRenderedFeatures(e.point, {
+          layers: ['LocalAuthorities']
+        });
+
+        if (features.length === 1) {
+          const name = features[0].properties.name;
+          const boroughCode = features[0].properties.gss_code;
+          map.setFilter('highlight', ['==', 'name', name]);
+        } else {
+          map.setFilter('highlight', ['==', 'name', '']);
+        }
+      });
+
+      // click 显示信息
+      map.on('click', 'LocalAuthorities', (e) => {
+        const name = e.features[0].properties.name;
+        const boroughCode = e.features[0].properties.gss_code;
+
+        document.getElementById('borough-name').textContent = name || '未知';
+        document.getElementById('borough-code').textContent = boroughCode || '未知';
+      });
+
+
+      map.addSource('lsoas', {
+        type: 'geojson',
+        data: './data/LSOA_21.geojson'
+      })
+
+      // 加载LSOA数据后，将特征存储到变量中供本地搜索使用
+      fetch('./data/LSOA_21.geojson')
+        .then(response => response.json())
+        .then(data => {
+          lsoaFeatures = data.features;
+          console.log(`Loaded ${lsoaFeatures.length} LSOA features for local search`);
+        })
+        .catch(error => {
+          console.error("Error loading LSOA data:", error);
+        });
+
+      map.addLayer({
+        id: 'LSOAs',
+        type: 'fill',
+        source: 'lsoas',
+        layout: {
+          visibility: 'none'
+        },
+        paint: {
+          'fill-color': '#000',
+          'fill-opacity': 0.1
+        }
+      });
+      map.addLayer({
+        id: 'highlight-lsoa',
+        type: 'line',
+        source: 'lsoas',
+        layout: {
+          visibility: 'none'
+        },
+        paint: {
+          'line-color': 'rgba(0, 0, 0, 0.5)',
+          'line-width': 3
+        },
+        filter: ['==', ['get', 'lsoa21nm'], ''] // 初始无匹配
+      });
+
+      // 搜索框专用LSOA高亮图层
+      map.addLayer({
+        id: 'highlight-lsoa-search',
+        type: 'line',
+        source: 'lsoas',
+        layout: {
+          visibility: 'visible'
+        },
+        paint: {
+          'line-color': 'rgba(244, 98, 58, 0.8)',
+          'line-width': 3
+        },
+        filter: ['==', ['get', 'lsoa21cd'], ''] // 初始无匹配
+      });
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(this, args), delay);
+        };
+      }
+
+      // 原始高亮逻辑
+      const handleMouseMove = (e) => {
+        const features = map.queryRenderedFeatures(e.point, {
+          layers: ['LSOAs']
+        });
+
+        if (features.length === 1) {
+          const name = features[0].properties.lsoa21nm;
+          map.setFilter('highlight-lsoa', ['==', ['get', 'lsoa21nm'], name]);
+        } else {
+          map.setFilter('highlight-lsoa', ['==', ['get', 'lsoa21nm'], '']);
+        }
+      };
+
+      // 用防抖包装并注册
+      map.on('mousemove', debounce(handleMouseMove, 10)); // 50ms 可根据需要调节
+
+      // click 显示信息
+      map.on('click', 'LSOAs', (e) => {
+        const name = e.features[0].properties.lsoa21nm;
+        const lsoaCode = e.features[0].properties.lsoa21cd;
+
+        document.getElementById('lsoa-name').textContent = name || '未知';
+        document.getElementById('lsoa-code').textContent = lsoaCode || '未知';
+      });
+
+    })
+
+    //#region isochrone 
+
+    const opacity = 150;
+    // 更改颜色：由近到远依次为#d94b3a rgb(254, 203, 28)、#f79872 rgb(253, 105, 12)、#93b9d9 rgb(191, 0, 23)、#1565C0 rgb(85, 0, 77)
+    const colours = { 15: "rgb(254, 203, 28)", 30: "rgb(253, 105, 12)", 45: "rgb(191, 0, 23)", 60: "rgb(85, 0, 77)" };
+    const opacities = { 15: (opacity / 255.0), 30: (opacity / 255.0), 45: (opacity / 255.0), 60: (opacity / 255.0) };
+
+    function isochroneGetColor(d) {
+      return colours[d];
+    }
+
+    function isochroneGetOpacity(d) {
+      return opacities[d];
+    }
+
+    function isochroneStyle(feature) {
+      return {
+        'fill-color': isochroneGetColor(feature.properties['Travel Minutes']),
+        'fill-opacity': isochroneGetOpacity(feature.properties['Travel Minutes']),
+        'fill-outline-color': '#000'
+      };
+    }
+
+    function legendClicked(element, num) {
+      if (geojson) {
+        const is = document.querySelectorAll('.legend i');
+        for (let n = 0; n <= 3; n++) {
+          let mins = (n + 1) * 15;
+          //如果是，则将对应时间段的透明度设置为 opacity / 255.0，并将图例项的透明度设置为 1
+          if (mins <= num) {
+            opacities[mins] = (opacity / 255.0);
+            is[n].style.opacity = 1;
+          } else {
+            opacities[mins] = 0;
+            is[n].style.opacity = 0.2;
+          }
+        }
+        geojson.features.forEach(feature => {
+          const layerId = `isochrone-${feature.properties['Travel Minutes']}`;
+          if (map.getLayer(layerId)) {
+            // 更新该图层的填充透明度。
+            map.setPaintProperty(layerId, 'fill-opacity', isochroneGetOpacity(feature.properties['Travel Minutes']));
+          }
+        });
+      }
+    }
+
+    function loadJson(url, callback) {
+      return fetch(url) // 发起一个网络请求，获取指定 URL 的数据
+        .then(response => response.json()) // 将响应解析为 JSON 对象
+        .then(data => callback(data)) // 将解析后的 JSON 数据传递给回调函数
+        .catch(error => console.error('Error loading JSON:', error)); // 如果请求失败，输出错误信息
+    }
+
+    function distance(a, b) {
+      return turf.distance(turf.point([a.lng, a.lat]), turf.point([b.lng, b.lat]));
+    }
+
+    window.onload = function () {
+      loadJson('https://ni-travel-isochrones.s3.eu-west-2.amazonaws.com/all-area-centres.geojson', function (data) {
+        areas = turf.featureCollection(data.features);
+        //kdTree 是一种用于多维空间中快速搜索的树形数据结构。在这里，它用于地理空间搜索。
+        searchTree = new kdTree(data.features.map(feature => ({
+          lat: feature.geometry.coordinates[1],
+          lng: feature.geometry.coordinates[0],
+          areaname: feature.properties.areaname
+        })), distance, ["lat", "lng"]);
+
+        const searchParam = new URLSearchParams(location.search).get('sa');
+        if (searchParam) {
+          const feature = data.features.find(f => f.properties.areaname === searchParam);
+          if (feature) {
+            updateInfo([], searchParam);
+            displayIsochrone(searchParam);
+          }
+        } else {
+          // 如果URL中没有指定等时区，则使用默认坐标
+          const defaultCoords = { lng: -0.132370, lat: 51.524819 };
+          
+          // 搜索最近的等时区中心点
+          const found = searchTree.nearest(defaultCoords, 1, 20000);
+          if (found && found.length > 0) {
+            const sa = found[0][0].areaname;
+            console.log("初始等时区:", sa);
+            
+            // 显示等时区但不更新信息面板（保持默认提示信息）
+            displayIsochrone(sa);
+            
+            // 将地图中心设为指定位置
+            map.flyTo({
+              center: [defaultCoords.lng, defaultCoords.lat],
+              zoom: 11,
+              duration: 0 // 立即设置，无动画
+            });
+          }
+        }
+      });
+    };
+
+    function displayIsochrone(sa) {
+      loadJson(`https://ni-travel-isochrones.s3.eu-west-2.amazonaws.com/${sa}.geojson`, function (out) {
+        console.log(out);
+        out.features.sort((a, b) => b.properties['Travel Minutes'] - a.properties['Travel Minutes']);
+        if (geojson) {
+          out.features.forEach(feature => {
+            const layerId = `isochrone-${feature.properties['Travel Minutes']}`;
+            if (map.getLayer(layerId)) {
+              map.removeLayer(layerId);
+            }
+          });
+          if (map.getSource('isochrones')) {
+            map.removeSource('isochrones');
+          }
+        }
+        geojson = out;
+        map.addSource('isochrones', { type: 'geojson', data: out });
+        out.features.forEach(feature => {
+          map.addLayer({
+            id: `isochrone-${feature.properties['Travel Minutes']}`,
+            type: 'fill',
+            source: 'isochrones',
+            paint: isochroneStyle(feature),
+            filter: ['==', ['get', 'Travel Minutes'], feature.properties['Travel Minutes']]
+          });
+        });
+      });
+    }
+
+    const info = document.getElementById('info');
+
+    function updateInfo(address, sa) {
+      const url = `${location.protocol}//${location.host}${location.pathname}?sa=${sa ? sa : ''}`;
+      info.innerHTML = (
+        (address.length > 0 ? `<b>${address[0].trim()}</b></br>` : '<b>Two ways to search</b> <i class="bi bi-search"></i> <br/><span class="badge text-bg-secondary me-1">1</span> Use the search box above<br /><span class="badge text-bg-secondary me-1">2</span> Click the button below, then click the map<br />') +
+        (address.length > 1 ? `${address[1].trim()}<br />` : '') +
+        (address.length > 2 ? `${address[2].trim()}<br />` : '') +
+        (address.length > 3 ? `${address[3].trim()}<br />` : '') +
+        (address.length > 4 ? `${address[4].trim()}<br />` : '')
+      )
+    }
+
+    // 处理搜索结果
+    function handleSearchResult(lon, lat, placeName) {
+      if (isNaN(lon) || isNaN(lat)) {
+        console.error("Invalid coordinates:", lon, lat);
+        return;
+      }
+      // 构造搜索点
+      const search = { lng: lon, lat: lat };
+      const found = searchTree.nearest(search, 1, 20000);
+      if (found && found.length > 0) {
+        const sa = found[0][0].areaname;
+        console.log("Found:", sa);
+        updateInfo(placeName.split(','), sa);
+        displayIsochrone(sa);
+      }
+    }
+
+    //#endregion
+
+    //#region local geocoder and controls
+    // 定义本地搜索函数 - 用于LSOA本地搜索
+    function forwardGeocoder(query) {
+      const q = query.toLowerCase();
+      const matches = [];
+
+      // 遍历LSOA特征，查找匹配项
+      for (const f of lsoaFeatures) {
+        const name = (f.properties.lsoa21nm || '').toLowerCase();
+        const code = (f.properties.lsoa21cd || '').toLowerCase();
+
+        // 如果LSOA名称或编码包含查询字符串
+        if (name.includes(q) || code.includes(q)) {
+          // 计算中心点用于定位
+          const centroid = turf.centroid(f.geometry);
+          const center = centroid.geometry.coordinates;
+
+          // 添加到匹配结果中
+          matches.push({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: center },
+            text: f.properties.lsoa21nm,
+            place_name: `${f.properties.lsoa21nm}`,
+            properties: f.properties
+          });
+        }
+      }
+
+      return matches;
+    }
+
+    const geocoder = new MapboxGeocoder({
+      accessToken: mapboxgl.accessToken,
+      placeholder: 'Enter a postcode, LSOA or address',
+      mapboxgl: mapboxgl,
+      marker: false,
+      language: 'en',
+      bbox: [-9.0, 49.75, 2.01, 61.01], // 限制搜索范围（英国）
+      localGeocoder: forwardGeocoder // 添加本地搜索函数
+    });
+
+    // 搜索结果处理
+    geocoder.on('result', function (e) {
+      console.log(e);
+      const lon = e.result.geometry.coordinates[0];
+      const lat = e.result.geometry.coordinates[1];
+      const placeName = e.result.place_name;
+
+      // 移除已有标记
+      if (searchMarker) {
+        searchMarker.remove();
+      }
+
+      // 检查是否是本地LSOA结果
+      const props = e.result.properties;
+      const lsoaCode = props.lsoa21cd; // 如果是本地LSOA结果，这个会有值
+
+      if (lsoaCode) {
+        // 如果是LSOA结果，高亮该LSOA
+        map.setFilter('highlight-lsoa-search', ['==', ['get', 'lsoa21cd'], lsoaCode]);
+
+        // 同时在中心点添加标记
+        searchMarker = new mapboxgl.Marker({ color: '#f4623a' })
+          .setLngLat([lon, lat])
+          .setPopup(new mapboxgl.Popup({ offset: 25, closeButton: false }).setHTML(`<strong>LSOA Name: ${props.lsoa21nm}<br>LSOA Code: ${props.lsoa21cd}</strong>`))
+          .addTo(map);
+
+        // 尝试查找并显示与LSOA中心点最近的等时区
+        const search = { lng: lon, lat: lat };
+        const found = searchTree.nearest(search, 1, 20000);
+        if (found && found.length > 0) {
+          const sa = found[0][0].areaname;
+          updateInfo([`LSOA: ${props.lsoa21nm}`], sa);
+          displayIsochrone(sa);
+        }
+      } else {
+        // 如果是普通搜索结果（如邮编或地址），添加标记
+        searchMarker = new mapboxgl.Marker({ color: '#f4623a' })
+          .setLngLat([lon, lat])
+          .setPopup(new mapboxgl.Popup({ offset: 25 }).setText(placeName))
+          .addTo(map);
+
+        // 搜索最近的等时区显示点
+        handleSearchResult(lon, lat, placeName);
+      }
+
+      // 飞行到结果位置
+      map.flyTo({
+        center: [lon, lat],
+        zoom: 12,
+        pitch: 0,
+        bearing: 0,
+        duration: 1500
+      });
+    });
+
+    // 当搜索框被清除时
+    geocoder.on('clear', function () {
+      // 移除标记
+      if (searchMarker) {
+        searchMarker.remove();
+        searchMarker = null;
+      }
+
+      // 清除LSOA高亮
+      map.setFilter('highlight-lsoa-search', ['==', ['get', 'lsoa21cd'], '']);
+    });
+
+    map.addControl(geocoder, 'top-right');
+    map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+    map.addControl(new mapboxgl.ScaleControl(), 'bottom-right');
+    //#endregion
+
+    document.getElementById('Isoch_click').addEventListener('click', () => {
+      map.once('click', function (e) {
+        const search = { lng: e.lngLat.lng, lat: e.lngLat.lat };
+        const found = searchTree.nearest(search, 1, 20000);
+        if (found && found.length > 0) {
+          const sa = found[0][0].areaname;
+          console.log("Found:", sa);
+          updateInfo([`Location: ${e.lngLat.lng.toFixed(4)}, ${e.lngLat.lat.toFixed(4)}`], sa);
+          displayIsochrone(sa);
+        }
+      });
+    });
+
+    document.getElementById('Isoch_remove').addEventListener('click', () => {
+      if (geojson) {
+        geojson.features.forEach(feature => {
+          const layerId = `isochrone-${feature.properties['Travel Minutes']}`;
+          if (map.getLayer(layerId)) {
+            map.removeLayer(layerId);
+          }
+        });
+        if (map.getSource('isochrones')) {
+          map.removeSource('isochrones');
+        }
+        geojson = null;
+      }
+      updateInfo('', '')
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const toastLiveExample = document.getElementById('liveToast');
+      const toastTime = document.getElementById("toastTime");
+
+      // 获取当前时间并格式化
+      const now = new Date();
+      const options = { year: "numeric", month: "long", day: "numeric", hour: "2-digit" };
+      toastTime.innerText = now.toLocaleDateString("en-US", options);
+
+      const toast = new bootstrap.Toast(toastLiveExample, {
+        autohide: false // 禁用自动隐藏
+      });
+      toast.show(); // 页面加载时自动显示
+    });
+
+    document.getElementById('toggle-Boroughs').addEventListener('change', (e) => {
+      map.setLayoutProperty('LocalAuthorities', 'visibility', e.target.checked ? 'visible' : 'none')
+      map.setLayoutProperty('highlight', 'visibility', e.target.checked ? 'visible' : 'none')
+      document.getElementById('borough-info').style.display = e.target.checked ? 'block' : 'none'
+    })
+    document.getElementById('toggle-LSOAs').addEventListener('change', (e) => {
+      map.setLayoutProperty('LSOAs', 'visibility', e.target.checked ? 'visible' : 'none')
+      map.setLayoutProperty('highlight-lsoa', 'visibility', e.target.checked ? 'visible' : 'none')
+      document.getElementById('lsoa-info').style.display = e.target.checked ? 'block' : 'none'
+    })
+
+  </script>
+
+  <!-- Bootstrap core JS-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
