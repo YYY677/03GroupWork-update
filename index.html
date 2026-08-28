@@ -590,6 +590,10 @@
                   <div class="row">
                     <div class="col-12">
                       <div id="recommendationValidation" class="text-danger small mb-2" role="alert" aria-live="polite"></div>
+                      <div id="recommendationProgress" class="small text-primary mb-2 d-none" role="status" aria-live="polite">
+                        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                        Calculating suitable areas…
+                      </div>
                       <button type="button" class="btn btn-primary w-100 mt-2" id="findAreasBtn">
                         <i class="bi bi-search me-2"></i>Find Suitable Areas
                       </button>
@@ -842,6 +846,8 @@
   
     const submitBtn = document.getElementById("findAreasBtn");
     const recommendationValidation = document.getElementById("recommendationValidation");
+    const recommendationProgress = document.getElementById("recommendationProgress");
+    const defaultSubmitMarkup = submitBtn.innerHTML;
     const warningDiv = document.createElement("div");
     warningDiv.className = "text-danger mt-2 small";
     warningDiv.innerText = "Total weight must equal 10.";
@@ -903,6 +909,9 @@
       }
 
       recommendationValidation.textContent = '';
+      recommendationProgress.classList.remove('d-none');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Calculating…';
 
       // 构造消息对象
       const preferences = {
@@ -918,6 +927,23 @@
         { type: 'recommendation:submit', preferences },
         window.location.origin
       );
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== mapFrame.contentWindow || event.origin !== window.location.origin) return;
+      if (!event.data?.type?.startsWith('recommendation:')) return;
+
+      recommendationProgress.classList.add('d-none');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultSubmitMarkup;
+
+      if (event.data.type === 'recommendation:no-results') {
+        recommendationValidation.textContent = 'No areas match your current preferences. Try adjusting your inputs.';
+      } else if (event.data.type === 'recommendation:error') {
+        recommendationValidation.textContent = 'Recommendations could not be calculated. Please try again.';
+      } else if (event.data.type === 'recommendation:complete') {
+        recommendationValidation.textContent = '';
+      }
     });
   
     const identityButtons = document.querySelectorAll("#identityButtons button");

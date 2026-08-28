@@ -164,9 +164,11 @@
 
     async function renderRecommendations(prefs) {
       if (!prefs.budget || !prefs.commuteTime || !prefs.commutePostcode || !prefs.safety || !prefs.weight) {
-        alert("Please complete all preference inputs before generating recommendations.");
+        window.parent.postMessage({ type: 'recommendation:error' }, window.location.origin);
         return;
       }
+
+      try {
 
       const lsoaData = await fetch('data/merged_data.geojson').then(res => res.json());
       const features = lsoaData.features;
@@ -227,7 +229,7 @@
       });
 
       if (allValid.length === 0) {
-        alert("No areas match your current preferences. Please try adjusting your inputs.");
+        window.parent.postMessage({ type: 'recommendation:no-results' }, window.location.origin);
         return;
       }
 
@@ -325,6 +327,11 @@
         infoCard.style.display = 'block';
         map.flyTo({ center: center, zoom: 13, speed: 0.8 });
       });
+      window.parent.postMessage({ type: 'recommendation:complete' }, window.location.origin);
+      } catch (error) {
+        console.error('Recommendation calculation failed:', error);
+        window.parent.postMessage({ type: 'recommendation:error' }, window.location.origin);
+      }
     }
 
     window.addEventListener('message', (event) => {
